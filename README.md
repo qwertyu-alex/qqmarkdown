@@ -1,7 +1,7 @@
 <div align="center">
 
-  <img src="public/qq.svg" alt="logo" width="200" height="auto" />
-  <h1>qqnote</h1>
+  <img src="public/icon.svg" alt="logo" width="200" height="auto" />
+  <h1>qqmarkdown</h1>
   
   <p>
     The fastest way to create a note (in the wild west)
