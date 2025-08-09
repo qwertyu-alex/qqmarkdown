@@ -183,7 +183,7 @@ fn setup_handler(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error +
         Ok(_env) => {
             // Create a string formatter that takes in the current title and appends "in developing" to it
             let original_title = main_window.get_window("main").unwrap().title().unwrap();
-            let title = format!("{} in developing", original_title);
+            let title = format!("{} in developing - Command + Option + I", original_title);
             main_window.set_title(&title).unwrap();
         }
         Err(_) => {}

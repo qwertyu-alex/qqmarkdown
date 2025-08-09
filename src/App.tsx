@@ -25,6 +25,7 @@ function getSubstring(str: string, length: number): string {
 function App() {
   const [id, setId] = useState<number>();
   const [text, setText] = useState("");
+  const [plainText, setPlainText] = useState("");
   const { debouncedValue, setDebouncedValue } = useDebounce(text, 300);
   const [notes, setNotes] = useState<Note[]>([]);
   const [showHistory, setShowHistory] = useState(false);
@@ -51,7 +52,7 @@ function App() {
     }
 
     const newId = await invoke("create_note", {
-      title: getSubstring(text, 70),
+      title: getSubstring(plainText, 70),
       body: text,
       id,
     });
@@ -173,9 +174,9 @@ function App() {
         border: "none",
         outline: "none",
         display: "flex",
-        overflow: "none",
+        overflowX: "hidden",
         flex: 1,
-        height: "100%",
+        height: "100dvh",
       }}
     >
       <div
@@ -184,7 +185,7 @@ function App() {
           top: 0,
           left: 0,
           right: 0,
-          height: "10px",
+          height: "0px",
           zIndex: 9999,
           borderTopLeftRadius: "var(--border-radius)",
           borderTopRightRadius: "var(--border-radius)",
@@ -193,9 +194,11 @@ function App() {
       <div
         style={{
           flex: 1,
-          overflow: "visible",
+          height: "100%",
+          overflow: "auto",
           display: "relative",
-          paddingBottom: "10px",
+          boxSizing: "border-box",
+          padding: "20px",
         }}
       >
         <MilkdownProvider>
@@ -203,6 +206,7 @@ function App() {
             key={id ?? "new"}
             value={text}
             onChange={handleMilkdownChange}
+            onPlainTextChange={setPlainText}
             className="milkdown-container"
           />
         </MilkdownProvider>

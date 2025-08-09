@@ -14,6 +14,12 @@ html,
 body,
 #root {
   margin: 0;
+  /* Use dynamic viewport height to avoid double-counting chrome/titlebar */
+  height: 100dvh;
+  min-height: 100dvh;
+}
+
+[data-milkdown-root] {
   height: 100%;
 }
 
@@ -35,6 +41,8 @@ body {
 
   /* Slightly offset each layer for more natural randomness */
   background-position: 0 0, 1px 2px, 2px 1px, -1px -2px;
+  /* Prevent page-level scroll; individual panes will handle their own */
+  overflow: hidden;
 }
 
 textarea {
@@ -45,13 +53,22 @@ textarea {
 /* Milkdown container tweaks */
 .milkdown-container {
   color: inherit;
+  height: 100%;
+}
+
+/* Ensure Milkdown root also stretches to fill parent */
+.milkdown {
+  height: 100%;
 }
 
 /* Milkdown editor area */
 .milkdown .ProseMirror {
   outline: none;
   background: transparent;
-  min-height: 100vh;
+  /* Fill available space from parent rather than viewport */
+  height: 100%;
+  min-height: 100%;
+  overflow: auto;
 }
 
 .shh {
@@ -65,9 +82,9 @@ textarea {
 
 #history-container {
   user-select: none;
-  height: 100svh;
-  max-height: 100svh;
-  overflow-y: scroll;
+  height: 100%;
+  max-height: 100%;
+  overflow-y: auto;
   overflow-x: hidden;
   display: flex;
   min-width: none;
